@@ -101,7 +101,7 @@
         "text": "每个 HTML 成品都必须有贴合主题、好看的标签页图标，不能空白：内联 <link rel=\"icon\"> SVG，32×32 圆角浅色底 + 主色单线稿（线宽 2.5–3、最多 3 个图形、无文字、16px 可辨认），由 article builder 按主题自动选择，颜色取文章主色。",
         "replaced_at": "2026-11-11"
       },
-      "codified": "Luz-Design/references/design/hard-rules.md › 图像"
+      "codified": "Luz-Design/docs/design/hard-rules.md › 图像"
     },
     {
       "key": "no-blue-focus-box",
@@ -111,7 +111,7 @@
       "uses": 1,
       "first_seen": "2026-11-04",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/design/foundation.md"
+      "codified": "Luz-Design/docs/design/foundation.md"
     },
     {
       "key": "output-dir-standard",
