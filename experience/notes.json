@@ -284,6 +284,16 @@
       "last_confirmed": "2026-10-28"
     },
     {
+      "key": "010erp-kickoff-facts-examples-and-estimates",
+      "kind": "lesson",
+      "text": "010ERP 启动会按公开研究、现有合成演示验证、教学算例、方案估算四种性质组织具体数字；研究保留年份、对象、分母和指标边界，客户待确认规则不写成既成事实。用户本次要求不展示来源，证据保存在制作记录。",
+      "why": "本次新增21份有效正文依据、20项采用结论，核实新版客服研究为5172人和15%，并补齐系统架构、七项业务步骤、外部回执与试点测量。",
+      "uses": 1,
+      "first_seen": "2026-11-26",
+      "last_confirmed": "2026-11-26",
+      "scope": "project"
+    },
+    {
       "key": "010erp-versioned-platform-evidence",
       "kind": "lesson",
       "text": "010ERP 开发文档按版本引用证据。历史发布、当前源码、隔离回归和目标环境的事实分别注明。",
