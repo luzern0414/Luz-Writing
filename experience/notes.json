@@ -7,6 +7,26 @@
   },
   "notes": [
     {
+      "key": "018-mes-agreement-read-and-entry",
+      "kind": "preference",
+      "text": "018-MES 合作协议以 MES 前端基础查看、后端基本数据填写为本期范围，验收对应查看、填写、保存与回读，不延伸至完整系统使用。",
+      "why": "用户在本次协议起草中明确补充的项目交付边界。",
+      "uses": 1,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "scope": "project"
+    },
+    {
+      "key": "atlas-editable-legal-templates-first",
+      "kind": "preference",
+      "text": "Agent Atlas 的协议资料先交可编辑模板，运营主体和联系方式保留填写项，以实际实施的数据流填写正文。",
+      "why": "用户明确回复“先不填，写模板”。",
+      "uses": 1,
+      "first_seen": "2026-11-21",
+      "last_confirmed": "2026-11-21",
+      "scope": "project"
+    },
+    {
       "key": "beginner-short-report-order",
       "kind": "preference",
       "text": "给小白的简版报告按先总结、商家怎么开通、用户怎么使用（含用户从哪里进入）、功能逻辑加例子的顺序写，不写时间，只写具体步骤，每个功能配一个假设的例子。",
@@ -17,12 +37,16 @@
     },
     {
       "key": "business-copy-from-input-to-deliverables",
-      "kind": "lesson",
-      "text": "企业服务写出每个场景的数据来源、执行动作和可核对输出，避免将功能词组当作整页内容。",
-      "why": "乐昀科技的客户演示稿，原公司资料为事实，厂商方案案例为结构参考。",
-      "uses": 1,
+      "kind": "preference",
+      "text": "将企业介绍和三条业务线按该公司的业务对象、建设功能与交付核对来写。套用用户指定PPT时，把公司文案放进原有文本框范围，给含原项目名和示例数据的配图加准确图注。",
+      "why": "直接替换原模板文字是本次业务介绍的评审要求。",
+      "uses": 3,
       "first_seen": "2026-11-18",
-      "last_confirmed": "2026-11-18",
+      "last_confirmed": "2026-11-20",
+      "previous": {
+        "text": "本企业业务演示把生产管理、质量、设备、商业和训练写成岗位任务、可建设范围与可核对的业务结果，去掉虚构订单和演示数值。",
+        "replaced_at": "2026-11-20"
+      },
       "scope": "project"
     },
     {
@@ -61,11 +85,21 @@
       "key": "commercial-direct-business-copy",
       "kind": "preference",
       "text": "商业项目文档直接保留事实、条件、动作、结果、授权范围和来源。待办写成具体状态，由当前材料决定保留项。",
-      "why": "用户要求逐份清理解释、思考过程、道歉、备注和过渡话术；来源标题与正式文件名保留。",
-      "uses": 1,
+      "why": "启动会文案对照业务资料、验证回执和待确认项，用具体岗位、动作、结果及适用范围写流程。",
+      "uses": 2,
       "first_seen": "2026-11-21",
-      "last_confirmed": "2026-11-21",
+      "last_confirmed": "2026-11-25",
       "scope": "documents"
+    },
+    {
+      "key": "concise-company-intro-case-status",
+      "kind": "preference",
+      "text": "乐昀科技企业业务介绍以简短的能力与场景描述为主，案例注明实际阶段，文案只使用可核实的信息。",
+      "why": "用于本次精简企业介绍的客户案例与业务说明。",
+      "uses": 1,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "scope": "project"
     },
     {
       "key": "contract-meeting-only-short-comments",
@@ -102,6 +136,16 @@
         "replaced_at": "2026-11-11"
       },
       "codified": "Luz-Design/docs/design/hard-rules.md › 图像"
+    },
+    {
+      "key": "leyun-business-systems-in-presentation",
+      "kind": "preference",
+      "text": "乐昀科技业务介绍以岗位或业务流为单位展示可开发模块、具体用法和交付物，系统图与界面节选不填写示例经营指标。",
+      "why": "提高信息密度并避免把测试数值写成项目成果。",
+      "uses": 1,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "scope": "project"
     },
     {
       "key": "no-blue-focus-box",
@@ -161,6 +205,16 @@
       "last_confirmed": "2026-11-02"
     },
     {
+      "key": "softwarecopyright-use-official-layout",
+      "kind": "preference",
+      "text": "SoftwareCopyright 项目的软著文档直接按登记机构的文档鉴别材料排版要求制作。",
+      "why": "用户本次纠正要求直接使用官方排版。",
+      "uses": 1,
+      "first_seen": "2026-11-24",
+      "last_confirmed": "2026-11-24",
+      "scope": "project"
+    },
+    {
       "key": "stage-research-template-evidence",
       "kind": "preference",
       "text": "每个独立业务阶段和项目阶段先实际调用 Luz-Crawl：至少5组不同查询、10篇去重正文、3个独立主体，其中至少3篇官方/标准/一手原文；文档与UI实际使用Design模板。读完正文，逐字引用、定位与覆盖核验后才写作设计开发；关键缺口阻塞，禁止凭模型记忆编造。",
@@ -212,6 +266,15 @@
       "last_confirmed": "2026-10-28"
     },
     {
+      "key": "既有项目文档润色范围",
+      "kind": "preference",
+      "text": "整理既有项目时，以实际已有内容改标题、目录和表述，保留业务事实与版本边界。",
+      "why": "用户要求逐个项目润色现有文档，控制新增范围。",
+      "uses": 1,
+      "first_seen": "2026-11-21",
+      "last_confirmed": "2026-11-21"
+    },
+    {
       "key": "语气",
       "kind": "preference",
       "text": "用平实口语写，像跟人讲事，不要机器腔、报告腔和排比套话",
@@ -219,6 +282,16 @@
       "uses": 1,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-28"
+    },
+    {
+      "key": "010erp-versioned-platform-evidence",
+      "kind": "lesson",
+      "text": "010ERP 开发文档按版本引用证据。历史发布、当前源码、隔离回归和目标环境的事实分别注明。",
+      "why": "平台迁移与智能体恢复已演进，早期记录的限制应结合后续源码及测试表述。",
+      "uses": 1,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "scope": "project"
     },
     {
       "key": "agreement-exact-word-template",
@@ -257,6 +330,16 @@
       "uses": 1,
       "first_seen": "2026-11-06",
       "last_confirmed": "2026-11-06"
+    },
+    {
+      "key": "atlas-source-scope-plain-language",
+      "kind": "lesson",
+      "text": "Agent Atlas 的需求与方案写明关闭来源或依据不足时的结果，以及用户补齐规则或原文后的回程。",
+      "why": "产品规则涉及历史、来源配置和回复三处，按实际办理动作写入首批文件。",
+      "uses": 1,
+      "first_seen": "2026-11-21",
+      "last_confirmed": "2026-11-21",
+      "scope": "project"
     },
     {
       "key": "business-entry-research-gate",
@@ -386,6 +469,16 @@
       "scope": "documents"
     },
     {
+      "key": "company-qualification-transfer-and-awards",
+      "kind": "lesson",
+      "text": "企业实力文案分清行业协会评估、会员关系、软件著作权与专利授权；核对专利原权利人及转让登记，不能把受让包装为自主研发。",
+      "why": "乐昀公开专利文本原权利人为合肥新理，后续公开法律事件显示转让，产品公告与软著也是不同证明。",
+      "uses": 1,
+      "first_seen": "2026-11-26",
+      "last_confirmed": "2026-11-26",
+      "scope": "documents"
+    },
+    {
       "key": "contract-performance-resource-baseline",
       "kind": "lesson",
       "text": "软件性能验收应绑定双方确认的服务器、网络、模型及测试数据条件，并明确资源不足的告知与调整；权限、数据安全和确定性规则不因服务器性能而免除。",
@@ -425,6 +518,16 @@
       "last_confirmed": "2026-11-05"
     },
     {
+      "key": "demokit-share-message-names-and-destinations",
+      "kind": "lesson",
+      "text": "DemoKit 演示分享文案使用已保存名称，首行写明查看介绍或打开系统，次行放该入口的完整公开地址。",
+      "why": "目录包含两条公开入口，客户收到两种内容时需要清楚链接将打开什么。",
+      "uses": 1,
+      "first_seen": "2026-11-19",
+      "last_confirmed": "2026-11-19",
+      "scope": "project"
+    },
+    {
       "key": "docx-check-cue-brackets",
       "kind": "lesson",
       "text": "Word 成品里的舞台提示不用【】（check_document 把 12 字内的【…】判为占位符），改用（停顿）（计时 10 分钟）；正文避开“数据来源”“我们来看”“以下是”“如有问题”等会被判为元信息或套话的说法，引用提问模板时转述而不照抄【XX】",
@@ -453,6 +556,16 @@
       "last_confirmed": "2026-11-01"
     },
     {
+      "key": "kickoff-estimates-are-scenario-assumptions",
+      "kind": "lesson",
+      "text": "财务系统启动会提效区间采用情景假设时，页面直接写出含人工复核、排除等待及试点校准；公开AI研究只说明行业或产品，不冒充客户实测。",
+      "why": "用户要求报价等业务提效范围，本次依据工时占比模型测算并在正文保留条件。",
+      "uses": 1,
+      "first_seen": "2026-11-26",
+      "last_confirmed": "2026-11-26",
+      "scope": "project"
+    },
+    {
       "key": "material-claim-conditions",
       "kind": "lesson",
       "text": "材料中的角色、版本与运行条件要随主张保留；本地保存不能直接推成断网可用，店长权限不能直接扩成店员权限。",
@@ -460,6 +573,20 @@
       "uses": 1,
       "first_seen": "2026-11-05",
       "last_confirmed": "2026-11-05"
+    },
+    {
+      "key": "mm2h-kb-policy-stage-source-boundary",
+      "kind": "lesson",
+      "text": "024-SecondHome 项目按计划、档位、办理阶段定位规则。年龄截止、购房办结期、购房用途的提取时间窗、部分提取和退出提取各有独立证据，并同步检查正文、FAQ 和结构化数据。",
+      "why": "联邦 MM2H 知识库逐条复核，防止年龄边界、费用及办理时点混用",
+      "uses": 2,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "previous": {
+        "text": "本项目从 PDF 和官网整理联邦 MM2H 时，以档位、办理阶段和发布日期对齐政策，同时保留原页字段与官方定位。顾问报价、过时资料和未确认的办理范围存于核对记录。",
+        "replaced_at": "2026-11-20"
+      },
+      "scope": "project"
     },
     {
       "key": "model-retention-claims-per-endpoint",
@@ -568,6 +695,16 @@
       "last_confirmed": "2026-11-05"
     },
     {
+      "key": "softcopyright-freeze-version-and-fields",
+      "kind": "lesson",
+      "text": "根据现有工程写软著材料时，用现行源码复核历史操作手册，并把工程包版本、登记版本、权属和日期分别确认。",
+      "why": "本次以 002Gym 当前权益代码核对入场口径。两份工程的包版本只用来定位资料，登记版本仍需申请人核定。",
+      "uses": 1,
+      "first_seen": "2026-11-24",
+      "last_confirmed": "2026-11-24",
+      "scope": "documents"
+    },
+    {
       "key": "software-sla-response-vs-resolution",
       "kind": "lesson",
       "text": "软件质保SLA应区分报障受理、首次人工响应、临时恢复与最终修复，注明服务时段及客户配合的计时规则；厂商套餐时限不能直接当作定制项目的统一行业标准。",
@@ -618,6 +755,16 @@
       "first_seen": "2026-11-07",
       "last_confirmed": "2026-11-07",
       "codified": "Luz-Project/references/quality-rules.md"
+    },
+    {
+      "key": "wa-claim-date-asset-context",
+      "kind": "lesson",
+      "text": "马来西亚 WhatsApp 预约调研逐项核对规则生效时间和资产范围；将后台需要实证的材料、审批与收发结果写为待核对。",
+      "why": "Meta 2026 年账号模型、访问验证和消息定价有变化，旧调研仅作项目背景。",
+      "uses": 1,
+      "first_seen": "2026-11-20",
+      "last_confirmed": "2026-11-20",
+      "scope": "project"
     },
     {
       "key": "clinic-whatsapp-workflow-plain",
