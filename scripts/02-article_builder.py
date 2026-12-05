@@ -50,7 +50,6 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 # Luz-Design（文章模板、文档检查器、行业主题）：环境变量 LUZ_DESIGN_ROOT，否则相邻的技能目录；03-session.py 同一写法。
@@ -93,16 +92,15 @@ TD_STYLE = "padding:10px 12px;border-bottom:1px solid #dadce0;color:#202124;text
 SHORT_CELL = 8          # 不超过这么多字的列算短值，居中
 MONEY = re.compile(r"^[-+]?\s*[¥￥$]\s*[\d,.]+|^[-+]?[\d,.]+\s*元$")
 
-# 标签页图标：32×32 圆角浅色底 + 一笔主色线稿，最多 3 个图形、无文字，16px 下可辨认。
-# 只放在 <head>，不进入 #copy-area，不影响复制到公众号。
+# 标签页图标使用 Luz-Design 的透明原始图形，主色跟随文章主题。
 ICONS = {
-    "tech": ("M10 10h12v12H10z", "M13 6v4M19 6v4M13 22v4M19 22v4M6 13h4M6 19h4M22 13h4M22 19h4"),  # 芯片
-    "fitness": ("M11 16h10", "M9 11v10M23 11v10", "M6 13.5v5M26 13.5v5"),  # 哑铃
-    "food": ("M6 15h20c0 5.5-4.5 9.5-10 9.5S6 20.5 6 15z", "M13 6.5c-1.2 1.5 1.2 2.5 0 4.5M19 6.5c-1.2 1.5 1.2 2.5 0 4.5"),  # 碗
-    "travel": ("M5.5 15 26 6.5 19.5 25.5 15 17.5z", "M15 17.5 26 6.5"),  # 纸飞机
-    "finance": ("M7 6.5v18.5h18.5", "M11 19.5l4.5-5 3.5 3 6-7"),  # 折线
-    "education": ("M16 10c-3-2-6.5-2.3-10-1.3v15c3.5-1 7-.7 10 1.3 3-2 6.5-2.3 10-1.3v-15c-3.5-1-7-.7-10 1.3z", "M16 10v15"),  # 书本
-    "article": ("M8.5 5.5h15v21h-15z", "M12.5 11h7M12.5 15.5h7M12.5 20h4"),  # 文章
+    "tech": "original-sensor-chip",
+    "fitness": "original-fitness-core",
+    "food": "original-meal-bowl",
+    "travel": "original-route-beacon",
+    "finance": "original-metric-peak",
+    "education": "original-open-folio",
+    "article": "original-page-arch",
 }
 # 图标先跟随选中的主题，主色与图案出自同一个判断；主题没有对应图案（或用模板颜色）时才按关键词挑。
 THEME_ICONS = {
@@ -184,23 +182,22 @@ def pick_icon(title: str, body: str, theme_key: str = "template") -> str:
 
 
 def template_colors(template: str):
-    """模板 :root 里的 --accent（线稿）和 --tint（底色）。"""
+    """读取模板 :root 中的主题主色和高亮底色。"""
     found = dict(re.findall(r"--(accent|tint):\s*(#[0-9A-Fa-f]{6})", template))
     return found.get("accent", "#2b5f73"), found.get("tint", "#e9f2f5")
 
 
-def icon_link(kind: str, color: str, tint: str) -> str:
+def icon_link(kind: str, color: str) -> str:
     if kind not in ICONS:
         sys.exit(f"未知图标：{kind}，可选 {', '.join(ICONS)}")
-    if not (HEX6.fullmatch(color) and HEX6.fullmatch(tint)):
-        sys.exit(f"图标颜色必须是 #RRGGBB：{color} / {tint}")
-    paths = "".join(f"<path d='{d}'/>" for d in ICONS[kind])
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
-           f"<rect width='32' height='32' rx='8' fill='{tint}'/>"
-           f"<g fill='none' stroke='{color}' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>{paths}</g>"
-           "</svg>")
-    encoded = quote(svg, safe=" '=/:,.-")
-    return f'<link rel="icon" href="data:image/svg+xml,{encoded}">'
+    if not HEX6.fullmatch(color):
+        sys.exit(f"图标颜色必须是 #RRGGBB：{color}")
+    source = DESIGN_ROOT / "scripts" / "site_marks.py"
+    spec = importlib.util.spec_from_file_location("_luz_writing_site_marks", source)
+    site_marks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(site_marks)
+    href = site_marks.svg_href(site_marks.svg_mark(ICONS[kind], primary=color))
+    return f'<link rel="icon" href="{href}">'
 
 
 COPY_CSS = """#copy-btn { position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -548,7 +545,7 @@ def main(argv: list[str] | None = None):
     icon_kind = pick_icon(args.title, text, theme_key) if args.icon == "auto" else args.icon
     page = (
         template
-        .replace("{{ICON}}", icon_link(icon_kind, accent, tint))
+        .replace("{{ICON}}", icon_link(icon_kind, accent))
         .replace("{{TITLE}}", html.escape(args.title, quote=False))
         .replace("{{BODY}}", body_html)
         .replace("{{EXTRA_CSS}}", COPY_CSS if args.copy_button else "")
